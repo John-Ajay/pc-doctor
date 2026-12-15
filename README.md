@@ -1,0 +1,12 @@
+# PC Doctor 0.4
+
+Open **PCDoctor.exe** on Windows 10 or Windows 11. The app is portable, uses the Windows .NET Framework, and runs with your normal account. This prototype build is unsigned.
+
+- **Overview** reads hardware, Windows version, local drive space, and battery information. Battery health is the reported full-charge capacity divided by design capacity. Availability depends on the battery, firmware, and Windows providers.
+- **Update inbox** searches through Windows Update when you select **Check now**. The complete handset popup fits inside the desktop work area and scrolls the update messages on shorter displays. It displays your Windows device name on the top left and your current battery percentage on the top right. Its local date, clock, and battery are refreshed when a notification opens and stay current while it is visible. **Preview popup** shows sample updates with these same local readings. The background switch defaults to off. When enabled, PC Doctor checks at launch, immediately when enabled, and every hour while running. Minimize it to keep it in the tray. Closing it stops future checks. Newly found updates are tracked within the current app session.
+- **Ask PC Doctor** is a rule-based offline assistant for questions about the dashboard, update results, and the last inspected installer. Questions and results are kept in memory for the session. It uses no account, downloaded AI model, or chatbot service.
+- **Installer check** examines a local EXE or MSI you select. It checks architecture, Windows' offline Authenticode result, and exact matches in local Microsoft Defender detection history. It never launches the selected file. Compatibility reporting covers architecture. A valid signature or empty history cannot rule out a keylogger, and records for moved files, grouped paths, or cleared history can be missed. For a malware scan, use Windows Security or your existing antivirus directly.
+
+PC Doctor has no telemetry or start-on-login registration. Its only saved preference is the background-check switch, in **%LOCALAPPDATA%\PC Doctor\automatic-checks.txt**. The update search uses the source configured in Windows and can go online. Installation, restarts, and settings changes are handled by Windows independently. The app opens the relevant settings pages only on request.
+
+To rebuild from this archive, open PowerShell in the extracted folder and run **.\Build.ps1**. The build script uses the Windows .NET Framework C# compiler and produces **PCDoctor.exe** in the same folder.
